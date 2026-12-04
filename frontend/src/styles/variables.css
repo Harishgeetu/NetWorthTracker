@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Font Families */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Global Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Constants */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --navbar-height: 70px;
+  --border-radius-xs: 8px;
+  --border-radius-sm: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 24px;
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  /* Background Colors */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-card: #ffffff;
+  
+  /* Text Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+  
+  /* Border Colors */
+  --border-color: #e2e8f0;
+  --border-focus: #3b82f6;
+  
+  /* Accent Colors - Professional Blue/Cyan System */
+  --accent-primary: #2563eb;       /* Royal Blue - professional, trustworthy */
+  --accent-primary-rgb: 37, 99, 235;
+  --accent-secondary: #0d9488;     /* Teal - complementary, calm */
+  --accent-secondary-rgb: 13, 148, 136;
+  --accent-tertiary: #64748b;      /* Slate - for subtle accents */
+  
+  /* Status Colors */
+  --success: #10b981;              /* Emerald Green */
+  --success-rgb: 16, 185, 129;
+  --warning: #f59e0b;              /* Amber */
+  --warning-rgb: 245, 158, 11;
+  --danger: #ef4444;                 /* Rose Red */
+  --danger-rgb: 239, 68, 68;
+  --info: #3b82f6;                   /* Bright Blue */
+  --info-rgb: 59, 130, 246;
+  --gold: #d97706;                   /* Gold */
+  --gold-rgb: 217, 119, 6;
+
+  /* Glassmorphism - Subtle for light theme */
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(226, 232, 240, 0.7);
+  --glass-blur: blur(12px);
+  
+  /* Shadows - Light and professional */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 4px 12px -3px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 8px 20px -8px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
+}
+
+/* Dark Theme Variables (Default) - Modern and comfortable */
+[data-theme="dark"], :root:not([data-theme="light"]) {
+  /* Background Colors - Deeper but not harsh */
+  --bg-primary: #0c0f17;            /* Deeper charcoal base */
+  --bg-secondary: #121624;          /* Card background */
+  --bg-tertiary: #1a1f2e;           /* Section background */
+  --bg-card: #151a2d;               /* Glass card background */
+  
+  /* Text Colors */
+  --text-primary: #f1f5f9;          /* Off-white for better readability */
+  --text-secondary: #8b97a8;        /* Softer muted gray */
+  --text-muted: #64748b;            /* Muted gray */
+  --text-inverse: #e2e8f0;          /* Inverse for dark backgrounds */
+  
+  /* Border Colors */
+  --border-color: #2d3748;          /* Subtle gray-blue border */
+  --border-focus: #60a5fa;          /* Luminous blue for focus */
+  
+  /* Accent Colors - Brighter for dark theme */
+  --accent-primary: #4f46e5;        /* Indigo - vibrant but not harsh */
+  --accent-primary-rgb: 79, 70, 229;
+  --accent-secondary: #06b6d4;      /* Bright Cyan */
+  --accent-secondary-rgb: 6, 182, 212;
+  --accent-tertiary: #94a3b8;       /* Slate gray */
+  
+  /* Status Colors - Adjusted for dark theme */
+  --success: #22c55e;               /* Brighter emerald */
+  --success-rgb: 34, 197, 94;
+  --warning: #f59e0b;               /* Amber */
+  --warning-rgb: 245, 158, 11;
+  --danger: #f87171;                /* Soft coral */
+  --danger-rgb: 248, 113, 113;
+  --info: #60a5fa;                   /* Neon Blue */
+  --info-rgb: 96, 165, 250;
+  --gold: #facc15;                   /* Warm gold */
+  --gold-rgb: 250, 204, 21;
+
+  /* Glassmorphism - Subtle for dark theme */
+  --glass-bg: rgba(22, 24, 38, 0.85);
+  --glass-border: rgba(63, 70, 85, 0.6);
+  --glass-blur: blur(16px);
+  
+  /* Shadows - Deep and dimensional for dark theme */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 4px 12px -3px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 25px rgba(79, 70, 229, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); box-shadow: 0 0 15px rgba(79, 70, 229, 0.2); }
+  50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(79, 70, 229, 0.45); }
+  100% { transform: scale(1); box-shadow: 0 0 15px rgba(79, 70, 229, 0.2); }
+}
+
+@keyframes pulseBorder {
+  0% { border-color: var(--border-color); }
+  50% { border-color: var(--accent-primary); }
+  100% { border-color: var(--border-color); }
+}
+
+@keyframes scanner {
+  0% { top: 0%; opacity: 1; }
+  50% { top: 100%; opacity: 1; }
+  100% { top: 0%; opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal);
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--transition-normal);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--transition-normal);
+}
